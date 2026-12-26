@@ -70,6 +70,7 @@ into "[X.Y.Z] - YYYY-MM-DD", merge, then
 
 ### Fixed
 
+- `Ma10p` (H.265 Main 10 profile) gives `10-bit` `color_depth`, matching `Hi10p`.
 - **`CR` is recognized as Crunchyroll** when it appears as a streaming-service tag (case-sensitive, so titles such as `The CR Story` and `CR (2017)` stay unchanged).
 - A release group in square brackets at the end keeps its dot: `AAC-[YTS.MX].mkv` and `[1080p] [YTS.MX].mkv` give "YTS.MX", no longer nothing.
 - A four-digit episode number in `Ep 2012` or `Season 40/E 2012` no longer doubles as the release year.

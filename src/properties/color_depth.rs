@@ -19,4 +19,11 @@ mod tests {
     fn test_8bit() {
         assert_eq!(depth("Movie.8bit.mkv"), Some("8-bit".into()));
     }
+    #[test]
+    fn test_ma10p() {
+        assert_eq!(
+            depth("[ABC] Dark Harbor [01][Ma10p_1080p][x265].mkv"),
+            Some("10-bit".into())
+        );
+    }
 }

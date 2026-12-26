@@ -5169,3 +5169,13 @@
   season: 4
   episode: 5
   type: episode
+
+# Ma10p (H.265 Main 10) gives 10-bit color depth like Hi10p.
+? '[ABC] Dark Harbor [01][Ma10p_1080p][x265].mkv'
+: title: Dark Harbor
+  episode: 1
+  screen_size: 1080p
+  video_codec: H.265
+  color_depth: 10-bit
+  release_group: ABC
+  type: episode
