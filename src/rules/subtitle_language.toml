@@ -85,8 +85,10 @@ brsubs    = "Portuguese (Brazil)"
 big5      = "Traditional Chinese"
 cht       = "Traditional Chinese"
 tc        = "Traditional Chinese"
+jptc      = "Traditional Chinese"
 chs       = "Simplified Chinese"
 sc        = "Simplified Chinese"
+jpsc      = "Simplified Chinese"
 
 # ── Generic subtitle markers (language = undetermined) ───────────────────
 esub        = "und"

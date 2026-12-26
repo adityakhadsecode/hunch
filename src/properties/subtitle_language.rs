@@ -84,12 +84,18 @@ pub(crate) fn language_name(code: &str) -> Option<&'static str> {
         "ja" | "jpn" | "japanese" => Some("Japanese"),
         "ko" | "kor" | "korean" => Some("Korean"),
         "zh" | "chi" | "zho" | "chinese" => Some("Chinese"),
-        "sc" | "scjp" | "chs" | "simplified chinese" | "zh-hans" | "zh-cn" | "zh-sg" => {
+        "sc" | "scjp" | "jpsc" | "chs" | "simplified chinese" | "zh-hans" | "zh-cn" | "zh-sg" => {
             Some("Simplified Chinese")
         }
-        "tc" | "tcjp" | "cht" | "traditional chinese" | "big5" | "zh-hant" | "zh-tw" | "zh-hk" => {
-            Some("Traditional Chinese")
-        }
+        "tc"
+        | "tcjp"
+        | "jptc"
+        | "cht"
+        | "traditional chinese"
+        | "big5"
+        | "zh-hant"
+        | "zh-tw"
+        | "zh-hk" => Some("Traditional Chinese"),
         "ru" | "rus" | "russian" => Some("Russian"),
         "ar" | "ara" | "arabic" => Some("Arabic"),
         "hi" | "hin" | "hindi" => Some("Hindi"),
@@ -432,5 +438,31 @@ mod tests {
                 .iter()
                 .any(|v| v.to_lowercase().contains("sw"))
         );
+    }
+
+    #[test]
+    fn test_jpsc_and_jptc_subtitles() {
+        use crate::hunch;
+
+        let sc = hunch("[ABC] Dark Harbor [01][1080p].JPSC.ass");
+        assert_eq!(
+            sc.all(Property::SubtitleLanguage),
+            vec!["Simplified Chinese"]
+        );
+        assert_eq!(sc.first(Property::EpisodeTitle), None);
+
+        let tc = hunch("[ABC] Dark Harbor [01][1080p].JPTC.ass");
+        assert_eq!(
+            tc.all(Property::SubtitleLanguage),
+            vec!["Traditional Chinese"]
+        );
+        assert_eq!(tc.first(Property::EpisodeTitle), None);
+
+        let ep = hunch("Dark Harbor S01E01.JPSC.ass");
+        assert_eq!(
+            ep.all(Property::SubtitleLanguage),
+            vec!["Simplified Chinese"]
+        );
+        assert_eq!(ep.first(Property::EpisodeTitle), None);
     }
 }

@@ -5169,3 +5169,35 @@
   season: 4
   episode: 5
   type: episode
+
+# Bilingual Japanese/Chinese subtitle tags JPSC and JPTC (alongside SC, TC, chs).
+? '[ABC] Dark Harbor [01][1080p].JPSC.ass'
+? '[ABC] Dark Harbor [01][1080p].SC.ass'
+? '[ABC] Dark Harbor [01][1080p].chs.ass'
+: title: Dark Harbor
+  episode: 1
+  release_group: ABC
+  subtitle_language: Simplified Chinese
+  type: episode
+
+? '[ABC] Dark Harbor [01][1080p].JPTC.ass'
+? '[ABC] Dark Harbor [01][1080p].TC.ass'
+: title: Dark Harbor
+  episode: 1
+  release_group: ABC
+  subtitle_language: Traditional Chinese
+  type: episode
+
+? Dark Harbor S01E01.JPSC.ass
+: title: Dark Harbor
+  season: 1
+  episode: 1
+  subtitle_language: Simplified Chinese
+  type: episode
+
+? Dark Harbor S01E01.JPTC.ass
+: title: Dark Harbor
+  season: 1
+  episode: 1
+  subtitle_language: Traditional Chinese
+  type: episode
